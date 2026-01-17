@@ -1,25 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="utf-8"/>
-  <title>Game Pure JavaScript</title>
-  <style>
-    * {
-      padding: 0;
-      margin: 0;
-    }
+    <head>
+        <meta charset="utf-8"/>
+        <title>Game v1</title>
+        <style>
+            * {
+                padding: 0;
+                margin: 0;
+            }
 
-    canvas {
-      background: #eee;
-      display: block;
-      margin: 0 auto;
-    }
-  </style>
-</head>
-<body>
-<canvas id="game" width="480" height="320"></canvas>
-<script>
-  // JavaScript код будем писать здесь
-</script>
-</body>
+            canvas {
+                background: #EEEEEE;
+                display: block;
+                margin: 0 auto;
+            }
+        </style>
+    </head>
+    <body>
+        <canvas id="game" width="480" height="320"></canvas>
+        <script>
+            // JavaScript код будем писать здесь
+            const canvas = document.getElementById('game');
+            const ctx = canvas.getContext('2d');
+
+            ctx.beginPath();
+            ctx.rect(0, 0, 200, 200);
+            ctx.fillStyle = '#2233FF';
+            ctx.fill();
+            ctx.closePath();
+
+            ctx.beginPath();
+            ctx.rect(100, 100, 200, 200);
+            ctx.fillStyle = '#ff0000';
+            ctx.fill();
+
+            ctx.strokeStyle = 'rgba(0, 0, 255, 1)';
+            ctx.stroke();
+
+            ctx.closePath();
+
+            ctx.beginPath();
+            ctx.arc(100, 100, 50, 0, Math.PI * 2, false);
+            ctx.fillStyle = 'green';
+            ctx.fill();
+            ctx.closePath();
+
+
+            ctx.beginPath();
+            ctx.arc(300, 100, 20, 0, Math.PI * 2, false);
+            ctx.fillStyle = 'green';
+            ctx.fill();
+            ctx.closePath();
+
+        </script>
+    </body>
 </html>
