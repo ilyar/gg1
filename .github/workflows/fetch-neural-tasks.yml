@@ -1,0 +1,22 @@
+name: Fetch pinned neural task taxonomy
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  fetch-gist:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch exact pinned YAML
+        shell: bash
+        run: |
+          set -euo pipefail
+          url='https://gist.github.com/ilyar/c45a5db001b6458666e9795349d2a388/raw/911e10c54d4f0dee09d17f0ffe84378fe0729586/neural-tasks.yaml'
+          curl -fL --retry 3 --retry-delay 1 "$url" -o /tmp/neural-tasks.yaml
+          echo '===== NEURAL_TASKS_YAML_BEGIN ====='
+          cat /tmp/neural-tasks.yaml
+          echo '===== NEURAL_TASKS_YAML_END ====='
